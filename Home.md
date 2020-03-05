@@ -1,2 +1,160 @@
-Welcome to the MonitorDatabricks wiki!
+This applies to streaming. For batch monitoring See Data Factory Monitoring and the end of this Documentation.
+
+There are links that explains how to do monitoring with Azure Databricks. This is our tutorial how to set up Monitoring with Databricks.
+
+To use Azure monitor you will need a LogAnalytics Workspace in Azure. If you don´t have a Log Analytics workspace you will need to create one. The Log Analytics workspace is the "conainer" that will store all your log data from different applications.
+
+Don´t  head to the portal to create a Log Anayltics worspace. It´s easier if you create the Log Analytics Workspace with a script / CLI. If you do this we can bootstrap the log analytics workspace with pre-popolated queries specifically tailor made for Databricks. This will ease your life a lot.
+
+# Create Log Analytics workspace
+Instructions are found here: https://docs.microsoft.com/en-us/azure/architecture/databricks-monitoring/dashboards
+ (Forget about the Grafana part as the is another option to Azure Monitor)
+
+To run the CLI command you need az cli. See: https://docs.microsoft.com/en-us/cli/azure/get-started-with-azure-cli?view=azure-cli-latest
+
+If you can´t/don´t want to install the CLI locally you can use Azure Cloud Shell. See: https://docs.microsoft.com/en-us/azure/cloud-shell/quickstart
+You can also upload the file "logAnalyticsDeploy.json" to Azure Cloud Shell.
+
+Run the command below and replace: <resource-group-name> with your resource group and your location e.g. "Western Europe"log	
+
+az group deployment create --resource-group <resource-group-name> --template-file logAnalyticsDeploy.json --parameters location='Western Europe' serviceTier='Standalone'
+
+My case:
+az group deployment create --resource-group LogAnalyticsDemo --template-file logAnalyticsDeploy.json --parameters location='North Europe' serviceTier='Standalone'
+
+After succes you will now have a new Log Analytics Workspace called: spark-monitoring-#
+Where # is a generated ID.
+
+Go to you your new resource by searching in the portal:
 [[img/1sparkmonitorWS.png]]
+
+Select logs in the left menu:
+
+
+Click on Query Explorer and expand the saves queries -> Spark Metrics
+
+
+Thanks to the template we used we already have pre-populated queries for spark and Databricks.
+
+Now we have a place to store the information and to query the information (the Log Analytics workspace).
+Next step is to make sure we can send log data and metrics from Databricks to azure Monitor/Log Analytics workspace.
+
+# Enable Databricks to send data to Azure Monitor / Log Analytics workspace
+Azure Databricks does not natively support sending log data to Azure monitor, but a library for this functionality is available in GitHub. 
+
+Genral info about Databricks monitoring: https://docs.microsoft.com/en-us/azure/architecture/databricks-monitoring/
+
+Build the library
+
+To enable logging from e.g. Streaming applications in Databricks you will need to extend the core functionality to send streaming query event information to Azure Log Analytics. There is a Github library that enables this:
+
+https://github.com/mspnp/spark-monitoring
+
+Read the instructions on the Github readme page.
+
+Summary:
+	- You need java 8 JDK
+	- You need maven installed and accessible from command line
+
+Clone the full Git Repo.
+Go to the folder spark-monitoring/src here the top pom.xml is located.
+
+You will build 2 jar files that you later will import as libraries into your Azure Databricks cluster that you are using and want to enable logging for.
+
+You need to change the POM file: /spark-monitoring/src/pom.xml to match the Spark version of your cluster and the scala version of your cluster.
+
+This can be seen in Databricks when you edit the cluster:
+
+
+
+Make sure you have/change the versions as the active profile in the POM file to be the same as the cluster versions. If you don´t see the versions you need create a new profile. (Copy paste from the others)
+
+
+In the terminal execute the command line: mvn package while standing in the root folder of the project where the top most pom.xml file is locatded.
+
+You have now build the to jar files that we need spark /Databricks to load.
+
+Script for loading in Databricks
+
+Also you need to connect the library to your Log Analytics Workspace in Azure so Spark knows to which location it will log. Follow the instructions here:
+https://github.com/mspnp/spark-monitoring#configure-the-databricks-workspace
+
+You find the Log Analytics WS ID and Primary Key in the portal under Advanced settings for your Log Analytics Wosrkspace
+
+
+
+
+Also change the version of spark to the version you are using in the script: spark-monitoring-neu.sh
+
+The databricks CLI will be needed (as in the instructions) to upload the file. It can be installed locally or in the Azure Cloud Shell: https://docs.microsoft.com/en-us/azure/databricks/dev-tools/cli/
+
+Before you copy your files to the databricks filesystem make sure you create the folder first with the command: dbfs mkdirs dbfs:/databricks/spark-monitoring/
+
+When you follow the instructions here: https://github.com/mspnp/spark-monitoring#create-and-configure-the-azure-databricks-cluster make sure that you have the same version of the spark cluster and scala as you had in your pom.xml file. (Instructions are outdated mentioning version 5.0)
+
+	- Now you have a cluster that will use a script to point to the correct Azure Log Analytics Workspace.
+	- You have 2 jar files that will be loaded by the cluster to enable logging to Azure Log Analytics
+
+Under advanced settings for your cluster it should look something like this for Init Scripts::
+
+
+Next step is to start the cluster and run some code (e.g. streaming) and see if we can see the log results in our Log Analytics Workspace.
+
+We use the Saved Query we got from deploying the template before. We can e.g. see Stream throughput over time for the cluster.
+
+
+
+There are a lot of metrics and saved queries to use.
+It is possible to set up alarms connected to queries to get alerts.
+
+Example of alerting of we stream less than 50 rows per second in 2 consecutive measures:
+
+
+TIPS:
+
+To make alerts trigger on metrics like above you need to add the AggregatedValue= to your query.
+Query Before fix:
+
+SparkListenerEvent_CL
+| where Event_s contains "progress"
+| extend sname=strcat(progress_name_s,"-ProcRowsPerSecond")
+| extend status = todouble(extractjson("$.[0].processedRowsPerSecond", progress_sources_s)) 
+| summarize percentile(status,90) by bin(TimeGenerated, 1m) , sname 
+| order by TimeGenerated asc nulls last
+
+Query After fix to work with Alerts:
+
+SparkListenerEvent_CL
+| where Event_s contains "progress"
+| extend sname=strcat(progress_name_s,"-ProcRowsPerSecond")
+| extend status = todouble(extractjson("$.[0].processedRowsPerSecond", progress_sources_s)) 
+| summarize AggregatedValue=percentile(status,90) by bin(TimeGenerated, 1m) , sname 
+| order by TimeGenerated asc nulls last
+
+Then you can work with action groups to send out the alert:
+
+
+
+Data Factory Monitoring
+Data factory has built in support to monitor the activities in the DF pipelines and activities.
+
+You work with pipelines e.g.:
+
+
+You can then setup control flows when activities fail to clean up etc.
+
+You will also schedule the run of a pipline and then you can setup alerts and alert groups to get alerts when a pipline or activity fails.
+
+Monitoring is built in:
+
+
+You can then setup alert:
+
+
+Which is pretty straight forward from the UI.
+
+
+
+You can set thresholds for piplines or activities that fail withion a specific time period.
+
+You can then define recipients and the way to deliver the alert. TO a person or to a service for automation.
