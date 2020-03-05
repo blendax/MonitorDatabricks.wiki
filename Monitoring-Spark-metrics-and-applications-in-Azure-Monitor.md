@@ -13,7 +13,7 @@ Don't head to the portal to create a Log Analytics workspace from the UI. It's e
 ## Create Log Analytics workspace
 Instructions you should follow are found here [1]: https://docs.microsoft.com/en-us/azure/architecture/databricks-monitoring/dashboards
 <br>(Ignore the Grafana part as the is another topic not covered here)
-<br>This wiki is ment to complement the instructions in the link [1] above. 
+<br>This wiki is ment to complement the instructions in the link [1] above. So read them in parallel.
 <br>
 <br>
 To run the CLI command you need the az cli. See: https://docs.microsoft.com/en-us/cli/azure/get-started-with-azure-cli?view=azure-cli-latest
