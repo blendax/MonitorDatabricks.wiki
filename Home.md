@@ -25,10 +25,10 @@ az group deployment create --resource-group LogAnalyticsDemo --template-file log
 After succes you will now have a new Log Analytics Workspace called: spark-monitoring-#
 Where # is a generated ID.
 
-Go to you your new resource by searching in the portal:
+Go to you your new resource by searching in the portal:<br>
 [[img/1sparkmonitorWS.png]]
 
-Select logs in the left menu:
+Select logs in the left menu:<br>
 [[img/select_logs.png]]
 
 Click on Query Explorer and expand the saves queries -> Spark Metrics
