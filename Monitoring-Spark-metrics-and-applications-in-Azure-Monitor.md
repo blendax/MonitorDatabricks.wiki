@@ -6,7 +6,7 @@ This wiki is focused on spark application logging and metrics. For batch monitor
 
 # Configure Azure Databricks to send log info to Azure Monitor
 
-To use Azure monitor you will need a LogAnalytics Workspace in Azure. If you don´t have a Log Analytics workspace you will need to create one. The Log Analytics workspace is the "container" that will store all your log data from different applications.
+To use Azure monitor you will need a LogAnalytics Workspace in Azure. If you don´t have a Log Analytics workspace you will need to create one. The Log Analytics workspace is the "container" that will store all your log data from different applications that you chose. It also offers a efficient way to query all logs. More bout that later.
 
 Don´t  head to the portal to create a Log Anayltics worspace. It´s easier if you create the Log Analytics Workspace with a script / CLI. If you do this we can bootstrap the log analytics workspace with pre-popolated queries specifically tailor made for Databricks. This will ease your life a lot.
 
