@@ -11,22 +11,23 @@ To use Azure monitor you will need a LogAnalytics Workspace in Azure. If you don
 Don't head to the portal to create a Log Analytics workspace from the UI. It's easier if you create the Log Analytics Workspace with script/CLI. If you do this we can bootstrap the log analytics workspace with pre-populated queries specifically tailored for Spark in Azure Databricks. This will ease your life a lot. Note: It's still possible to create the Log Analytics Workspace from the UI in the portal, but then you will have to paste in the Spark queries yourself.
 
 ## Create Log Analytics workspace
-Instructions are found here: https://docs.microsoft.com/en-us/azure/architecture/databricks-monitoring/dashboards
- (Forget about the Grafana part as the is another option to Azure Monitor)
+Instructions you should follow are found here [1]: https://docs.microsoft.com/en-us/azure/architecture/databricks-monitoring/dashboards
+ (Ignore the Grafana part as the is another topic not covered here)<br>
+This wiki is ment to complement the instructions in the link [1] above. 
 
-To run the CLI command you need az cli. See: https://docs.microsoft.com/en-us/cli/azure/get-started-with-azure-cli?view=azure-cli-latest
+To run the CLI command you need the az cli. See: https://docs.microsoft.com/en-us/cli/azure/get-started-with-azure-cli?view=azure-cli-latest
 
-If you can´t/don´t want to install the CLI locally you can use Azure Cloud Shell. See: https://docs.microsoft.com/en-us/azure/cloud-shell/quickstart
-You can also upload the file "logAnalyticsDeploy.json" to Azure Cloud Shell.
+If you can't or don't want to install the CLI locally you can use Azure Cloud Shell in the portal that already has the bash CLI installed. See: https://docs.microsoft.com/en-us/azure/cloud-shell/quickstart
+You can upload the file "logAnalyticsDeploy.json" to Azure Cloud Shell.
 
-Run the command below and replace: <resource-group-name> with your resource group and your location e.g. "Western Europe"log	
+Run the command below and replace: <resource-group-name> with your resource group and your location e.g. "Western Europe" and make sure you execute the command in the same folder as the logAnalyticsDeploy.json file.
 
 az group deployment create --resource-group <resource-group-name> --template-file logAnalyticsDeploy.json --parameters location='Western Europe' serviceTier='Standalone'
 
-My case:
+Examaple:
 az group deployment create --resource-group LogAnalyticsDemo --template-file logAnalyticsDeploy.json --parameters location='North Europe' serviceTier='Standalone'
 
-After succes you will now have a new Log Analytics Workspace called: spark-monitoring-#
+After success you will now have a new Log Analytics Workspace called: spark-monitoring-#
 Where # is a generated ID.
 
 Go to you your new resource by searching in the portal:<br>
