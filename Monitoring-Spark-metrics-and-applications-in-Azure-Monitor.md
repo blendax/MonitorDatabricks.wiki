@@ -95,13 +95,13 @@ You find the Log Analytics WS ID and Primary Key in the portal under Advanced se
 [[img/AdvancedSettings.png]]<br>
 
 
-Also change the version of spark to the version you are using in the script: spark-monitoring-neu.sh
+Also change the version of spark to the version you are using in the script: spark-monitoring.sh
 
 The databricks CLI will be needed (as in the instructions) to upload the file. It can be installed locally or in the Azure Cloud Shell: https://docs.microsoft.com/en-us/azure/databricks/dev-tools/cli/
 
 Before you copy your files to the databricks filesystem make sure you create the folder first with the command: dbfs mkdirs dbfs:/databricks/spark-monitoring/
 
-When you follow the instructions here: https://github.com/mspnp/spark-monitoring#create-and-configure-the-azure-databricks-cluster make sure that you have the same version of the spark cluster and scala as you had in your pom.xml file. (Instructions are outdated mentioning version 5.0)
+When you follow the instructions here: https://github.com/mspnp/spark-monitoring#create-and-configure-the-azure-databricks-cluster make sure that you have the same version of the spark cluster and scala as you had in your pom.xml file. (Instructions are outdated mentioning Databricks runtime version 5.0)
 
 Now you have a cluster that will use a script to point to the correct Azure Log Analytics Workspace.
 You have 2 jar files that will be loaded by the cluster to enable logging to Azure Log Analytics
@@ -109,7 +109,8 @@ You have 2 jar files that will be loaded by the cluster to enable logging to Azu
 Under advanced settings for your cluster it should look something like this for Init Scripts:<br>
 [[img/ClusterAdvSet.png]]
 
-Next step is to start the cluster and run some code (e.g. streaming) and see if we can see the log results in our Log Analytics Workspace.
+Next step is to start the cluster and run some code (e.g. streaming) and see if we can see the log results in our Log Analytics Workspace. Run some streaming notebook to test the logging. An easy way to test is to use this example notebook: https://docs.databricks.com/getting-started/spark/streaming.html#notebook-stream
+<br>
 
 We use the Saved Query we got from deploying the template before. We can e.g. see Stream throughput over time for the cluster.<br>
 [[img/LogAnWS1.png]]
