@@ -30,7 +30,7 @@ az group deployment create --resource-group <resource-group-name> --template-fil
 Example:
 <br>
 
-```
+```console
 az group deployment create --resource-group LogAnalyticsDemo --template-file logAnalyticsDeploy.json --parameters location='North Europe' serviceTier='Standalone'
 ```
 
@@ -128,7 +128,7 @@ NOTE:
 To make alerts trigger on metrics like above you need to add the AggregatedValue= to your query.
 Query Before fix:
 
-```
+```sql
 SparkListenerEvent_CL
  | where Event_s contains "progress"
  | extend sname=strcat(progress_name_s,"-ProcRowsPerSecond")
