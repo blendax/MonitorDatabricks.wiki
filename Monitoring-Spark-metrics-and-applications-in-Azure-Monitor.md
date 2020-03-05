@@ -1,8 +1,10 @@
-This applies to streaming. For batch monitoring See [Data Factory Monitoring](https://github.com/blendax/MonitorDatabricks/wiki/Monitoring-using-Data-Factory).
+This wiki is specifically focused on how to enable Databricks Spark to send metrics and application logs to Azure Monitor. If you want and overview of Azure Monitor and how it´s reslted to Azure Log Analytics Workspace please go here: https://docs.microsoft.com/en-us/azure/azure-monitor/overview and here: https://docs.microsoft.com/en-us/azure/azure-monitor/platform/data-platform to get a better understanding of the bugger picture.
 
-There are links that explains how to do monitoring with Azure Databricks. This is our tutorial how to set up Monitoring with Databricks.
+This applies to spark application logging and metrics. For batch monitoring see [Data Factory Monitoring](https://github.com/blendax/MonitorDatabricks/wiki/Monitoring-using-Data-Factory).
 
-To use Azure monitor you will need a LogAnalytics Workspace in Azure. If you don´t have a Log Analytics workspace you will need to create one. The Log Analytics workspace is the "conainer" that will store all your log data from different applications.
+# Configure Azure Databricks to send log info to Azure Monitor
+
+To use Azure monitor you will need a LogAnalytics Workspace in Azure. If you don´t have a Log Analytics workspace you will need to create one. The Log Analytics workspace is the "container" that will store all your log data from different applications.
 
 Don´t  head to the portal to create a Log Anayltics worspace. It´s easier if you create the Log Analytics Workspace with a script / CLI. If you do this we can bootstrap the log analytics workspace with pre-popolated queries specifically tailor made for Databricks. This will ease your life a lot.
 
