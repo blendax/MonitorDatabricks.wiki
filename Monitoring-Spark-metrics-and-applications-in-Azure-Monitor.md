@@ -12,20 +12,25 @@ Don't head to the portal to create a Log Analytics workspace from the UI. It's e
 
 ## Create Log Analytics workspace
 Instructions you should follow are found here [1]: https://docs.microsoft.com/en-us/azure/architecture/databricks-monitoring/dashboards
- (Ignore the Grafana part as the is another topic not covered here)<br>
-This wiki is ment to complement the instructions in the link [1] above. 
-
+<br>(Ignore the Grafana part as the is another topic not covered here)
+<br>This wiki is ment to complement the instructions in the link [1] above. 
+<br>
+<br>
 To run the CLI command you need the az cli. See: https://docs.microsoft.com/en-us/cli/azure/get-started-with-azure-cli?view=azure-cli-latest
-
+<br>
 If you can't or don't want to install the CLI locally you can use Azure Cloud Shell in the portal that already has the bash CLI installed. See: https://docs.microsoft.com/en-us/azure/cloud-shell/quickstart
-You can upload the file "logAnalyticsDeploy.json" to Azure Cloud Shell.
-
+<br>You can upload the file "logAnalyticsDeploy.json" to Azure Cloud Shell.
+<br>
 Run the command below and replace: <resource-group-name> with your resource group and your location e.g. "Western Europe" and make sure you execute the command in the same folder as the logAnalyticsDeploy.json file.
-
+<br>
+```
 az group deployment create --resource-group <resource-group-name> --template-file logAnalyticsDeploy.json --parameters location='Western Europe' serviceTier='Standalone'
-
-Examaple:
+```
+<br>
+Examaple:<br>
+```
 az group deployment create --resource-group LogAnalyticsDemo --template-file logAnalyticsDeploy.json --parameters location='North Europe' serviceTier='Standalone'
+```
 
 After success you will now have a new Log Analytics Workspace called: spark-monitoring-#
 Where # is a generated ID.
