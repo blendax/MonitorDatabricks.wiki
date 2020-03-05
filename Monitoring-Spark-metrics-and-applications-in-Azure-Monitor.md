@@ -152,12 +152,13 @@ We use the Saved Query we got from deploying the template before. We can e.g. se
 There are a lot of metrics and saved queries to use.
 It is possible to set up alarms connected to queries to get alerts.
 
-Example of alerting of we stream less than 50 rows per second in 2 consecutive measures:<br>
+One example of alerting is to alert if the cluster stream less than 50 rows per second in 2 consecutive measures:<br>
 [[img/ConfigureSignal.png]]
 
 NOTE:
 
-To make alerts trigger on metrics like above you need to add the AggregatedValue= to your query.
+To make alerts trigger on metrics like above you need to add an AggregatedValue= to your query.
+ 
 Query Before fix:
 
 ```sql
@@ -184,3 +185,4 @@ Then you can work with action groups to send out the alert:<br>
 [[img/AddActionGroup.png]]
 
 
+After this you have the basis in place for monitoring Azure Databricks in Azure Monitor and Azure Log Analytics. You can play around with many of the pre-built queries or create your own. A list of the pre-built queries with some explanation can be found here:
