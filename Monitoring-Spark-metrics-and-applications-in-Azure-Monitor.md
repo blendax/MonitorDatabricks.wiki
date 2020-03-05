@@ -139,7 +139,7 @@ SparkListenerEvent_CL
 
 Query After fix (adding AggregatedValue=) to work with Alerts:
 
-``` kusto
+```sql
 SparkListenerEvent_CL
  | where Event_s contains "progress"
  | extend sname=strcat(progress_name_s,"-ProcRowsPerSecond")
