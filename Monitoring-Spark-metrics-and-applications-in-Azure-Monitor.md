@@ -10,7 +10,7 @@ To use Azure monitor you will need a LogAnalytics Workspace in Azure. If you don
 
 Don´t  head to the portal to create a Log Anayltics worspace. It´s easier if you create the Log Analytics Workspace with a script / CLI. If you do this we can bootstrap the log analytics workspace with pre-popolated queries specifically tailor made for Databricks. This will ease your life a lot.
 
-# Create Log Analytics workspace
+## Create Log Analytics workspace
 Instructions are found here: https://docs.microsoft.com/en-us/azure/architecture/databricks-monitoring/dashboards
  (Forget about the Grafana part as the is another option to Azure Monitor)
 
@@ -43,7 +43,7 @@ Thanks to the template we used we already have pre-populated queries for spark a
 Now we have a place to store the information and to query the information (the Log Analytics workspace).
 Next step is to make sure we can send log data and metrics from Databricks to azure Monitor/Log Analytics workspace.
 
-# Enable Databricks to send data to Azure Monitor / Log Analytics workspace
+## Enable Databricks to send data to Azure Monitor / Log Analytics workspace
 Azure Databricks does not natively support sending log data to Azure monitor, but a library for this functionality is available in GitHub. 
 
 Genral info about Databricks monitoring: https://docs.microsoft.com/en-us/azure/architecture/databricks-monitoring/
@@ -138,31 +138,7 @@ SparkListenerEvent_CL
  | order by TimeGenerated asc nulls last
 ```
 
-
 Then you can work with action groups to send out the alert:<br>
 [[img/AddActionGroup.png]]
 
 
-Data Factory Monitoring
-Data factory has built in support to monitor the activities in the DF pipelines and activities.
-
-You work with pipelines e.g.:
-
-
-You can then setup control flows when activities fail to clean up etc.
-
-You will also schedule the run of a pipline and then you can setup alerts and alert groups to get alerts when a pipline or activity fails.
-
-Monitoring is built in:
-
-
-You can then setup alert:
-
-
-Which is pretty straight forward from the UI.
-
-
-
-You can set thresholds for piplines or activities that fail withion a specific time period.
-
-You can then define recipients and the way to deliver the alert. TO a person or to a service for automation.
