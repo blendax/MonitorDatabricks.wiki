@@ -57,7 +57,7 @@ Azure Databricks does not natively support sending log data to Azure monitor, bu
 
 Genral info about Databricks monitoring: https://docs.microsoft.com/en-us/azure/architecture/databricks-monitoring/
 
-Build the library
+### Build the library
 
 To enable logging from e.g. Streaming applications in Databricks you will need to extend the core functionality to send streaming query event information to Azure Log Analytics. There is a Github library that enables this:
 
@@ -66,15 +66,15 @@ https://github.com/mspnp/spark-monitoring
 Read the instructions on the Github readme page.
 
 Summary:
-	- You need java 8 JDK
-	- You need maven installed and accessible from command line
-
-Clone the full Git Repo.
-Go to the folder spark-monitoring/src here the top pom.xml is located.
-
-You will build 2 jar files that you later will import as libraries into your Azure Databricks cluster that you are using and want to enable logging for.
-
-You need to change the POM file: /spark-monitoring/src/pom.xml to match the Spark version of your cluster and the scala version of your cluster.
+* You need java 8 JDK
+* You need maven installed and accessible from command line
+<br>
+Clone the full Git Repo.<br>
+Go to the folder spark-monitoring/src where the top pom.xml is located.<br>
+<br>
+You will build 2 jar files that you later will import as libraries into your Azure Databricks cluster that you are using and want to enable logging for.<br>
+<br>
+You need to change the POM file: `/spark-monitoring/src/pom.xml` to match the Spark version of your cluster and the scala version of your cluster.<br>
 
 This can be seen in Databricks when you edit the cluster:<br>
 [[img/Small62monitor.png]]
@@ -84,9 +84,9 @@ Make sure you have/change the versions as the active profile in the POM file to 
 
 In the terminal execute the command line: mvn package while standing in the root folder of the project where the top most pom.xml file is locatded.
 
-You have now build the to jar files that we need spark /Databricks to load.
+You have now built the two jar files that we need Azure Databricks Cluster to load.
 
-Script for loading in Databricks
+### Script for loading in Databricks
 
 Also you need to connect the library to your Log Analytics Workspace in Azure so Spark knows to which location it will log. Follow the instructions here:
 https://github.com/mspnp/spark-monitoring#configure-the-databricks-workspace
