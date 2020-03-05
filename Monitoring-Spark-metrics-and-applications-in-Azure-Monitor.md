@@ -1,4 +1,4 @@
-This wiki is specifically focused on how to enable Databricks Spark to send metrics and application logs to Azure Monitor. 
+This wiki is specifically focused on how to enable Azure Databricks/Spark to send metrics and application logs to Azure Monitor. 
 
 If you want and overview of Azure Monitor and the architecture and how it's related to Azure Log Analytics Workspaces please see here:<br>https://docs.microsoft.com/en-us/azure/azure-monitor/overview and here:<br>https://docs.microsoft.com/en-us/azure/azure-monitor/platform/data-platform <br>to get a better understanding of the bigger picture.
 
