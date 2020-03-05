@@ -95,10 +95,16 @@ mvn package
 while standing in the root folder of the project where the top most pom.xml file is locatded.
 
 You have now built the two jar files that we need Azure Databricks Cluster to load.
+You will find the jar files in the target directory:(the names can vary depending on versions used)<br>
 
-### Script for loading in Databricks
+```
+/src/target/spark-listeners_2.11_2.4.4-1.0.0.jar
+/src/target/spark-listeners-loganalytics_2.11_2.4.4-1.0.0.jar
+```
 
-Also you need to connect the library to your Log Analytics Workspace in Azure so Spark knows to which location it will log. Follow the instructions here:
+### Script for loading jars and and setting Log Analytics Workspace in Azure Databricks
+
+You need to tell spark to load the jar files, also you need to connect the logging to your Log Analytics Workspace in Azure so Spark knows to which location it will log. Follow the instructions here:
 https://github.com/mspnp/spark-monitoring#configure-the-databricks-workspace
 
 You find the Log Analytics WS ID and Primary Key in the portal under Advanced settings for your Log Analytics Wosrkspace<br>
