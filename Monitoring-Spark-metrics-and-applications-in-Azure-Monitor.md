@@ -280,3 +280,7 @@ And shows how to use standard logging like ```logInfo()``` and a custom metric l
 Both can later be queried in log analytics. Querying Log4J for INFO for an application can look like:
 
 [[img/QueryLog4J.png]]
+
+Quering custom metric rowcounter can look as:
+
+[[img/QueryRowCounter.png]]
