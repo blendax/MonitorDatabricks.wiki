@@ -103,8 +103,8 @@ Before you copy your files to the databricks filesystem make sure you create the
 
 When you follow the instructions here: https://github.com/mspnp/spark-monitoring#create-and-configure-the-azure-databricks-cluster make sure that you have the same version of the spark cluster and scala as you had in your pom.xml file. (Instructions are outdated mentioning version 5.0)
 
-	- Now you have a cluster that will use a script to point to the correct Azure Log Analytics Workspace.
-	- You have 2 jar files that will be loaded by the cluster to enable logging to Azure Log Analytics
+Now you have a cluster that will use a script to point to the correct Azure Log Analytics Workspace.
+You have 2 jar files that will be loaded by the cluster to enable logging to Azure Log Analytics
 
 Under advanced settings for your cluster it should look something like this for Init Scripts:<br>
 [[img/ClusterAdvSet.png]]
