@@ -123,7 +123,7 @@ It is possible to set up alarms connected to queries to get alerts.
 Example of alerting of we stream less than 50 rows per second in 2 consecutive measures:<br>
 [[img/ConfigureSignal.png]]
 
-TIPS:
+NOTE:
 
 To make alerts trigger on metrics like above you need to add the AggregatedValue= to your query.
 Query Before fix:
@@ -137,7 +137,7 @@ SparkListenerEvent_CL
  | order by TimeGenerated asc nulls last
 ```
 
-Query After fix to work with Alerts:
+Query After fix (adding AggregatedValue=) to work with Alerts:
 
 ``` kusto
 SparkListenerEvent_CL
