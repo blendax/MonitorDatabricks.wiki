@@ -82,7 +82,13 @@ This can be seen in Databricks when you edit the cluster:<br>
 Make sure you have/change the versions as the active profile in the POM file to be the same as the cluster versions. If you don´t see the versions you need create a new profile. (Copy paste from the others)<br>
 [[img/pomxml1.png]]
 
-In the terminal execute the command line: mvn package while standing in the root folder of the project where the top most pom.xml file is locatded.
+In the terminal execute the command line:
+
+```console
+mvn package
+```
+
+while standing in the root folder of the project where the top most pom.xml file is locatded.
 
 You have now built the two jar files that we need Azure Databricks Cluster to load.
 
