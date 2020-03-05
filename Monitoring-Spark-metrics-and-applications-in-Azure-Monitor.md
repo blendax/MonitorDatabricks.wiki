@@ -190,7 +190,7 @@ After this you have the basis in place for monitoring Azure Databricks in Azure 
 ### Custom application metrics and application logging
 It´s also possible to create custom application metrics like your own counter. There are exmaples in the GitHub repo how to do that. That exmaple also includes application logging using Log4J. Both connected to Azure Log Anaytics Workspace.
 
-That code in a notebook in Azure Databricks could look like:
+That code in a notebook (scala) in Azure Databricks could look like:
 
 ```scala
 package com.microsoft.pnp.samplejob
@@ -275,4 +275,8 @@ object StreamingQueryListenerSampleJob extends Logging {
 com.microsoft.pnp.samplejob.StreamingQueryListenerSampleJob.main(Array())
 ```
 
+And shows how to use standard logging like ```logInfo()``` and a custom metric like ```driverMetricsSystem.counter(COUNTER_NAME).inc(5)```
 
+Both can later be queried in log analytics. Querying Log4J for INFO for an application can look like:
+
+[[img/QueryLog4J.png]]
