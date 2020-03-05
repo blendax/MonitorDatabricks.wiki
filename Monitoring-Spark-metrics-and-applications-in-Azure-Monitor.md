@@ -113,14 +113,31 @@ You find the Log Analytics WS ID and Primary Key in the portal under Advanced se
 
 Also change the version of spark to the version you are using in the script: spark-monitoring.sh
 
-The databricks CLI will be needed (as in the instructions) to upload the file. It can be installed locally or in the Azure Cloud Shell: https://docs.microsoft.com/en-us/azure/databricks/dev-tools/cli/
+The databricks CLI will be needed (as in the instructions) to upload the the script and the jar files. It can be installed locally or in the Azure Cloud Shell: https://docs.microsoft.com/en-us/azure/databricks/dev-tools/cli/
 
-Before you copy your files to the databricks filesystem make sure you create the folder first with the command: dbfs mkdirs dbfs:/databricks/spark-monitoring/
+Before you copy your files to the databricks filesystem make sure you create the folder first with the command:
+```console
+dbfs mkdirs dbfs:/databricks/spark-monitoring/
+```
 
-When you follow the instructions here: https://github.com/mspnp/spark-monitoring#create-and-configure-the-azure-databricks-cluster make sure that you have the same version of the spark cluster and scala as you had in your pom.xml file. (Instructions are outdated mentioning Databricks runtime version 5.0)
+When you follow the instructions here: https://github.com/mspnp/spark-monitoring#create-and-configure-the-azure-databricks-cluster make sure that you have the same version of the spark cluster and scala in your script file as you had in your pom.xml file. (Instructions are outdated mentioning Databricks runtime version 5.0)
 
-Now you have a cluster that will use a script to point to the correct Azure Log Analytics Workspace.
-You have 2 jar files that will be loaded by the cluster to enable logging to Azure Log Analytics
+Just update the rows:
+
+```code
+SPARK_VERSION=${SPARK_VERSION:-2.4.3}
+SPARK_SCALA_VERSION=${SPARK_SCALA_VERSION:-2.11}
+```
+
+These versions are used in the script to copy the jar files to spark (so versions must match):
+
+```code
+JAR_FILENAME="spark-listeners_${SPARK_SCALA_VERSION}_${SPARK_VERSION}-${SPARK_LISTENERS_VERSION}.jar"
+cp -f "$STAGE_DIR/$JAR_FILENAME" /mnt/driver-daemon/jars
+```
+
+At the moment of writing the two latest versions of spark are 2.4.4 or 2.4.5.
+Now you have a cluster that will use a script to load the two jars and point to the correct Azure Log Analytics Workspace.
 
 Under advanced settings for your cluster it should look something like this for Init Scripts:<br>
 [[img/ClusterAdvSet.png]]
@@ -130,7 +147,6 @@ Next step is to start the cluster and run some code (e.g. streaming) and see if 
 
 We use the Saved Query we got from deploying the template before. We can e.g. see Stream throughput over time for the cluster.<br>
 [[img/LogAnWS1.png]]
-
 
 
 There are a lot of metrics and saved queries to use.
