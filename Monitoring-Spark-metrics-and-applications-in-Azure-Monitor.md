@@ -23,7 +23,7 @@ If you can't or don't want to install the CLI locally you can use Azure Cloud Sh
 <br>
 Run the command below and replace: <resource-group-name> with your resource group and your location e.g. "Western Europe" and make sure you execute the command in the same folder as the logAnalyticsDeploy.json file.
 <br>
-```
+```console
 az group deployment create --resource-group <resource-group-name> --template-file logAnalyticsDeploy.json --parameters location='Western Europe' serviceTier='Standalone'
 ```
 <br>
