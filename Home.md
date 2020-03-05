@@ -31,8 +31,8 @@ Go to you your new resource by searching in the portal:<br>
 Select logs in the left menu:<br>
 [[img/select_logs.png]]
 
-Click on Query Explorer and expand the saves queries -> Spark Metrics
-
+Click on Query Explorer and expand the saves queries -> Spark Metrics<br>
+[[img/clickOnQueryExplorer.png]]
 
 Thanks to the template we used we already have pre-populated queries for spark and Databricks.
 
@@ -63,12 +63,11 @@ You will build 2 jar files that you later will import as libraries into your Azu
 
 You need to change the POM file: /spark-monitoring/src/pom.xml to match the Spark version of your cluster and the scala version of your cluster.
 
-This can be seen in Databricks when you edit the cluster:
+This can be seen in Databricks when you edit the cluster:<br>
+[[img/Small62monitor.png]]
 
-
-
-Make sure you have/change the versions as the active profile in the POM file to be the same as the cluster versions. If you don´t see the versions you need create a new profile. (Copy paste from the others)
-
+Make sure you have/change the versions as the active profile in the POM file to be the same as the cluster versions. If you don´t see the versions you need create a new profile. (Copy paste from the others)<br>
+[[img/pomxml1.png]]
 
 In the terminal execute the command line: mvn package while standing in the root folder of the project where the top most pom.xml file is locatded.
 
@@ -79,9 +78,8 @@ Script for loading in Databricks
 Also you need to connect the library to your Log Analytics Workspace in Azure so Spark knows to which location it will log. Follow the instructions here:
 https://github.com/mspnp/spark-monitoring#configure-the-databricks-workspace
 
-You find the Log Analytics WS ID and Primary Key in the portal under Advanced settings for your Log Analytics Wosrkspace
-
-
+You find the Log Analytics WS ID and Primary Key in the portal under Advanced settings for your Log Analytics Wosrkspace<br>
+[[img/AdvancedSettings.png]]<br>
 
 
 Also change the version of spark to the version you are using in the script: spark-monitoring-neu.sh
@@ -95,20 +93,21 @@ When you follow the instructions here: https://github.com/mspnp/spark-monitoring
 	- Now you have a cluster that will use a script to point to the correct Azure Log Analytics Workspace.
 	- You have 2 jar files that will be loaded by the cluster to enable logging to Azure Log Analytics
 
-Under advanced settings for your cluster it should look something like this for Init Scripts::
-
+Under advanced settings for your cluster it should look something like this for Init Scripts:<br>
+[[img/ClusterAdvSet.png]]
 
 Next step is to start the cluster and run some code (e.g. streaming) and see if we can see the log results in our Log Analytics Workspace.
 
-We use the Saved Query we got from deploying the template before. We can e.g. see Stream throughput over time for the cluster.
+We use the Saved Query we got from deploying the template before. We can e.g. see Stream throughput over time for the cluster.<br>
+[[img/LogAnWS1.png]]
 
 
 
 There are a lot of metrics and saved queries to use.
 It is possible to set up alarms connected to queries to get alerts.
 
-Example of alerting of we stream less than 50 rows per second in 2 consecutive measures:
-
+Example of alerting of we stream less than 50 rows per second in 2 consecutive measures:<br>
+[[img/ConfigureSignal.png]]
 
 TIPS:
 
@@ -136,8 +135,8 @@ SparkListenerEvent_CL
 ```
 
 
-Then you can work with action groups to send out the alert:
-
+Then you can work with action groups to send out the alert:<br>
+[[img/AddActionGroup.png]]
 
 
 Data Factory Monitoring
