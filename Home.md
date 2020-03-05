@@ -29,7 +29,7 @@ Go to you your new resource by searching in the portal:
 [[img/1sparkmonitorWS.png]]
 
 Select logs in the left menu:
-[[img/selectlogs.png]]
+[[img/select_logs.png]]
 
 Click on Query Explorer and expand the saves queries -> Spark Metrics
 
