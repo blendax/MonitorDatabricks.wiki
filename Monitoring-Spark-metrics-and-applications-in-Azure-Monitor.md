@@ -1,4 +1,4 @@
-This applies to streaming. For batch monitoring See [Data Factory Monitoring](https://github.com/blendax/MonitorDatabricks/wiki/Monitoring-using-Data-Factory) and the end of this Documentation.
+This applies to streaming. For batch monitoring See [Data Factory Monitoring](https://github.com/blendax/MonitorDatabricks/wiki/Monitoring-using-Data-Factory).
 
 There are links that explains how to do monitoring with Azure Databricks. This is our tutorial how to set up Monitoring with Databricks.
 
