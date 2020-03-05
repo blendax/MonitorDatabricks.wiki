@@ -29,7 +29,7 @@ Go to you your new resource by searching in the portal:
 [[img/1sparkmonitorWS.png]]
 
 Select logs in the left menu:
-
+[[img/selectlogs.png]]
 
 Click on Query Explorer and expand the saves queries -> Spark Metrics
 
@@ -115,21 +115,26 @@ TIPS:
 To make alerts trigger on metrics like above you need to add the AggregatedValue= to your query.
 Query Before fix:
 
+```
 SparkListenerEvent_CL
-| where Event_s contains "progress"
-| extend sname=strcat(progress_name_s,"-ProcRowsPerSecond")
-| extend status = todouble(extractjson("$.[0].processedRowsPerSecond", progress_sources_s)) 
-| summarize percentile(status,90) by bin(TimeGenerated, 1m) , sname 
-| order by TimeGenerated asc nulls last
+ | where Event_s contains "progress"
+ | extend sname=strcat(progress_name_s,"-ProcRowsPerSecond")
+ | extend status = todouble(extractjson("$.[0].processedRowsPerSecond", progress_sources_s)) 
+ | summarize percentile(status,90) by bin(TimeGenerated, 1m) , sname 
+ | order by TimeGenerated asc nulls last
+```
 
 Query After fix to work with Alerts:
 
+``` kusto
 SparkListenerEvent_CL
-| where Event_s contains "progress"
-| extend sname=strcat(progress_name_s,"-ProcRowsPerSecond")
-| extend status = todouble(extractjson("$.[0].processedRowsPerSecond", progress_sources_s)) 
-| summarize AggregatedValue=percentile(status,90) by bin(TimeGenerated, 1m) , sname 
-| order by TimeGenerated asc nulls last
+ | where Event_s contains "progress"
+ | extend sname=strcat(progress_name_s,"-ProcRowsPerSecond")
+ | extend status = todouble(extractjson("$.[0].processedRowsPerSecond", progress_sources_s)) 
+ | summarize AggregatedValue=percentile(status,90) by bin(TimeGenerated, 1m) , sname 
+ | order by TimeGenerated asc nulls last
+```
+
 
 Then you can work with action groups to send out the alert:
 
