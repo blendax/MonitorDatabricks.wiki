@@ -27,11 +27,12 @@ Run the command below and replace: <resource-group-name> with your resource grou
 az group deployment create --resource-group <resource-group-name> --template-file logAnalyticsDeploy.json --parameters location='Western Europe' serviceTier='Standalone'
 ```
 <br>
-Examaple:<br>
+Example:
+<br>
 ```
 az group deployment create --resource-group LogAnalyticsDemo --template-file logAnalyticsDeploy.json --parameters location='North Europe' serviceTier='Standalone'
 ```
-
+<br>
 After success you will now have a new Log Analytics Workspace called: spark-monitoring-#
 Where # is a generated ID.
 
